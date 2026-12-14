@@ -1,55 +1,22 @@
-# Pokédex en JavaScript
 
-Tu vas construire un Pokédex : une galerie de cartes générées avec JavaScript à partir des données de l'[API PokeAPI](https://pokeapi.co/).
-
-Ce que tu vas pratiquer : `fetch`, les objets et tableaux (JSON), la création de HTML avec JS, `addEventListener`, le tri, et la lecture d'une adresse avec `URLSearchParams`.
-
-## Lancer le projet
-
-1. Ouvre le dossier dans VS Code.
-2. Clic droit sur `index.html` puis **Open with Live Server**.
-3. Ouvre la console du navigateur (`F12`, onglet *Console*).
-
-> 💡 **Réflexe** : affiche toujours ce que tu récupères avec `console.log(...)` avant de continuer.
-
-## Les fichiers
-
-```
-├── index.html     # La liste des Pokémon
-├── script.js      # Le JS de la liste (étapes 1 à 5)
-├── pokemon.html   # La page d'un seul Pokémon
-├── pokemon.js     # Le JS de la page d'un Pokémon (étape 6)
-├── style.css      # Le style : déjà fait, tu n'y touches pas
-└── storageFunctions.js  # Pour le bonus uniquement
-```
-
-Dans `script.js` et `pokemon.js`, le code du `fetch` est **déjà écrit** : il remplit un tableau `pokemons` (ou un objet `pokemon`). Tu écris la suite, sous la ligne **À TOI DE JOUER**.
-
-Un Pokémon est un objet :
 
 ```js
 { id: 1, name: 'bulbasaur', image: 'https://…', types: 'grass, poison', attack: 49, ability: 'overgrow', height: 0.7, weight: 6.9 }
 ```
 
-On lit une valeur avec un point : `pokemon.name`.
-
----
-
-## Étape 1 : regarder les données
-
-Dans `afficherPokemons(pokemons)`, ouvre la console. Tu dois voir un tableau de **151 objets**. Déplie-en un pour voir ses propriétés.
 
 ## Étape 2 : une seule carte
 
-Un tableau est numéroté à partir de **0** : le premier Pokémon est `pokemons[0]`.
-
-1. Mets-le dans une variable : `const pokemon = pokemons[0];`
-2. Écris le HTML d'une carte avec une *interpolation* ou *template literal* (des accents graves, et `${...}` pour insérer une valeur) :
-
 ```js
+const pokemon = pokemons[0];
 const carte = `<li class="card">
-    <h2 class="card-title">${pokemons[0].name}</h2>
-    …
+    <button class="favorite-btn">★</button>
+    <h2 class="card-title">${pokemons[0].id}</h2>
+    <h3 class="card-title">${pokemons[0].name}</h3>
+    <img src="${pokemons[0].image}" alt="${pokemons[0].name}">
+    <h3 class="card-title">${pokemons[0].types}</h3>
+    <h3 class="card-title">attack: ${pokemons[0].attack}</h3>
+    <h3 class="card-title">capacity: ${pokemons[0].ability}</h3>
 </li>`;
 ```
 
