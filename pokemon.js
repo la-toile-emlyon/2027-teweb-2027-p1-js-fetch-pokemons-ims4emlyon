@@ -26,16 +26,10 @@ fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
     });
 
 function afficherPokemon(pokemon) {
-    console.log(pokemon)
-
     html_placeHolder = document.getElementById("pokemon-detail")
-
     const card = `
-       
         <div class="detail" > 
-           
             <img class="detail-image" src="${pokemon.image}" alt="${pokemon.name}"> 
-  
             <div class="detail-info"> 
                 <h1>${pokemon.name}</h1>
                 <h2 class="card-title"># ${pokemon.id}</h2>
@@ -44,12 +38,6 @@ function afficherPokemon(pokemon) {
                 <h3>capacity: ${pokemon.ability}</h3>
                 <button class="favorite-btn">★</button>
             </div>
-        </div>
-        
-       
-
-        `;
-
+        </div> `;
    html_placeHolder.insertAdjacentHTML("beforeend", card) ;
-
 }
